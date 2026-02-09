@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mumu My Angry Bird ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.slide{
+  display:none;
+  background:white;
+  width:85%;
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  animation:fade .8s ease;
+  z-index:2;
+}
+
+.slide.active{display:block;}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+h1,h2{color:#ff4d6d;}
+p{color:#333;font-size:16px;min-height:60px;}
+
+button{
+  margin-top:15px;
+  padding:12px 25px;
+  border-radius:25px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+}
+
+.buttons{
+  position:relative;
+  height:130px;
+}
+
+#yes{position:absolute;left:20%;}
+#no{
+  position:absolute;
+  left:55%;
+  background:#999;
+}
+
+.heart{
+  position:absolute;
+  color:white;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.9);}
+  to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+  <source src="my_song.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('song').play(); this.style.display='none';">
+  Tap to Start Music 🎵
+</button>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <h1>Mumu ❤️</h1>
+  <p class="type" data-text="Thought I’d do something a little different for you..."></p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <img src="pic1.jpg">
+  <p class="type" data-text="The way you see the world turned my 'someday' into 'right now.' You turned my potential into a purpose..My version of the prettiest girl in the world."></p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <img src="pic2.jpg">
+  <p class="type" data-text="My little angry bird 🐦🔥  
+Gets mad in HD, argues in 4K,  
+but somehow expects me to survive without falling in love.  
+Nice try..I never stood a chance.."></p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <img src="pic3.jpg">
+  <p class="type" data-text="My model, my love… Look at you… acting all independent and dangerous.
+Meanwhile, here I am building a whole website
+just to officially remind you:
+you’ve become really special to me."></p>
+  <button onclick="next()">Next ➜</button>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <h2>So Mumu… 💌</h2>
+  <p class="type" data-text="Love for you isn’t reserved for Valentine’s Day or any other occasion. I love you today, tomorrow, and always with more energy, more hope..
+  Now don’t overthink it.  
+Don’t panic.  
+And definitely don’t try to escape.  
+
+Can I call you my Valentine, starting now and forever ♾️?"></p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 🙃</button>
+  </div>
+</div>
+
+<!-- FINAL SLIDE -->
+<div class="slide">
+  <h1>🕊️ She said YES 🕊️</h1>
+  <p class="type" data-text="See? I knew it.
+You pretend to be angry, tough, and dramatic…
+but I always saw something special there. ❤️😌.. Take care my love...
+Fee Amanillah🍀💞 "></p>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll(".slide");
+
+function typeText(el,speed=40){
+  const text=el.getAttribute("data-text");
+  el.innerHTML="";
+  let i=0;
+  const typing=setInterval(()=>{
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+    }else{
+      clearInterval(typing);
+    }
+  },speed);
+}
+
+function next(){
+  slides[current].classList.remove("active");
+  current++;
+  slides[current].classList.add("active");
+  const t=slides[current].querySelector(".type");
+  if(t) typeText(t);
+}
+
+function yesClick(){
+  slides[current].classList.remove("active");
+  current++;
+  slides[current].classList.add("active");
+  const t=slides[current].querySelector(".type");
+  if(t) typeText(t);
+}
+
+function moveNo(){
+  const no=document.getElementById("no");
+  no.style.left=Math.random()*60+"%";
+  no.style.top=Math.random()*80+"px";
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(18+Math.random()*22)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+
+typeText(document.querySelector(".slide.active .type"));
+</script>
+
+</body>
+</html>
